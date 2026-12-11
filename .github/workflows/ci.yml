@@ -43,8 +43,9 @@ jobs:
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: ${{ github.repository_owner }}
+          # GHCR_TOKEN: personal token with write:packages (repository secret)
+          password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
       # Images are named after this repository (Docker needs lowercase names)
       # and labeled with it, so GitHub links the packages to this repo.
       - name: Build and push images
