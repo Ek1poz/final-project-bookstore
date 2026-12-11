@@ -45,12 +45,15 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      # Docker image names must be lowercase, so the GitHub login is lowercased.
+      # Images are named after this repository (Docker needs lowercase names)
+      # and labeled with it, so GitHub links the packages to this repo.
       - name: Build and push images
         run: |
-          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           for PROJECT in a b; do
-            IMAGE=ghcr.io/$OWNER/project-$PROJECT:${{ github.sha }}
-            docker build -t $IMAGE ./Project_${PROJECT^^}
+            IMAGE=ghcr.io/$REPO/project-$PROJECT:${{ github.sha }}
+            docker build -t $IMAGE \
+              --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+              ./Project_${PROJECT^^}
             docker push $IMAGE
           done
