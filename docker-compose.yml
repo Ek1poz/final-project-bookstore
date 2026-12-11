@@ -1,0 +1,166 @@
+services:
+  # ---------- Project A: bookstore ----------
+  db-a:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: bookstore
+      POSTGRES_USER: bookstore
+      POSTGRES_PASSWORD: bookstore
+    volumes: [db_a_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookstore -d bookstore"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis-a:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  bookstore-web:
+    build: ./Project_A
+    env_file: [./Project_A/.env]
+    environment:
+      DB_HOST: db-a
+      DB_NAME: bookstore
+      DB_USER: bookstore
+      DB_PASSWORD: bookstore
+      REDIS_URL: redis://redis-a:6379/1
+      CELERY_BROKER_URL: redis://redis-a:6379/0
+      CELERY_RESULT_BACKEND: redis://redis-a:6379/2
+      WAREHOUSE_API_URL: http://warehouse-nginx/api
+      WAREHOUSE_SERVICE_TOKEN: ${WAREHOUSE_SERVICE_TOKEN:-dev-service-token}
+    command: sh -c "python manage.py migrate --noinput && gunicorn bookstore.wsgi:application --bind 0.0.0.0:8000"
+    depends_on:
+      db-a:
+        condition: service_healthy
+      redis-a:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  bookstore-celery:
+    build: ./Project_A
+    env_file: [./Project_A/.env]
+    command: celery -A bookstore worker --loglevel=info
+    environment:
+      DB_HOST: db-a
+      DB_NAME: bookstore
+      DB_USER: bookstore
+      DB_PASSWORD: bookstore
+      REDIS_URL: redis://redis-a:6379/1
+      CELERY_BROKER_URL: redis://redis-a:6379/0
+      CELERY_RESULT_BACKEND: redis://redis-a:6379/2
+      WAREHOUSE_API_URL: http://warehouse-nginx/api
+      WAREHOUSE_SERVICE_TOKEN: ${WAREHOUSE_SERVICE_TOKEN:-dev-service-token}
+    depends_on: [db-a, redis-a]
+  bookstore-beat:
+    build: ./Project_A
+    env_file: [./Project_A/.env]
+    command: celery -A bookstore beat --loglevel=info
+    environment:
+      DB_HOST: db-a
+      DB_NAME: bookstore
+      DB_USER: bookstore
+      DB_PASSWORD: bookstore
+      REDIS_URL: redis://redis-a:6379/1
+      CELERY_BROKER_URL: redis://redis-a:6379/0
+      CELERY_RESULT_BACKEND: redis://redis-a:6379/2
+    depends_on: [db-a, redis-a]
+  bookstore-nginx:
+    image: nginx:1.27-alpine
+    ports: ["8001:80"]
+    volumes:
+      - ./nginx/bookstore.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      bookstore-web:
+        condition: service_started
+        restart: true  # nginx re-reads the backend address
+
+  # ---------- Project B: warehouse ----------
+  db-b:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: warehouse
+      POSTGRES_USER: warehouse
+      POSTGRES_PASSWORD: warehouse
+    volumes: [db_b_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse -d warehouse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis-b:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  warehouse-web:
+    build: ./Project_B
+    env_file: [./Project_B/.env]
+    environment:
+      ALLOWED_HOSTS: localhost,127.0.0.1,warehouse-web,warehouse-nginx
+      DB_HOST: db-b
+      DB_NAME: warehouse
+      DB_USER: warehouse
+      DB_PASSWORD: warehouse
+      REDIS_URL: redis://redis-b:6379/1
+      CELERY_BROKER_URL: redis://redis-b:6379/0
+      CELERY_RESULT_BACKEND: redis://redis-b:6379/2
+      WAREHOUSE_SERVICE_TOKEN: ${WAREHOUSE_SERVICE_TOKEN:-dev-service-token}
+    command: sh -c "python manage.py migrate --noinput && gunicorn warehouse.wsgi:application --bind 0.0.0.0:8000"
+    depends_on:
+      db-b:
+        condition: service_healthy
+      redis-b:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  warehouse-celery:
+    build: ./Project_B
+    env_file: [./Project_B/.env]
+    command: celery -A warehouse worker --loglevel=info
+    environment:
+      DB_HOST: db-b
+      DB_NAME: warehouse
+      DB_USER: warehouse
+      DB_PASSWORD: warehouse
+      REDIS_URL: redis://redis-b:6379/1
+      CELERY_BROKER_URL: redis://redis-b:6379/0
+      CELERY_RESULT_BACKEND: redis://redis-b:6379/2
+    depends_on: [db-b, redis-b]
+  warehouse-beat:
+    build: ./Project_B
+    env_file: [./Project_B/.env]
+    command: celery -A warehouse beat --loglevel=info
+    environment:
+      DB_HOST: db-b
+      DB_NAME: warehouse
+      DB_USER: warehouse
+      DB_PASSWORD: warehouse
+      REDIS_URL: redis://redis-b:6379/1
+      CELERY_BROKER_URL: redis://redis-b:6379/0
+      CELERY_RESULT_BACKEND: redis://redis-b:6379/2
+    depends_on: [db-b, redis-b]
+  warehouse-nginx:
+    image: nginx:1.27-alpine
+    ports: ["8002:80"]
+    volumes:
+      - ./nginx/warehouse.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      warehouse-web:
+        condition: service_started
+        restart: true  # nginx re-reads the backend address
+
+volumes:
+  db_a_data:
+  db_b_data:

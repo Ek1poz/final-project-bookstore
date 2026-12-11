@@ -1,0 +1,15 @@
+Django>=4.2,<5.0
+djangorestframework>=3.15,<3.16
+djangorestframework-simplejwt>=5.3,<6.0
+django-filter>=23.5,<25.0
+drf-spectacular>=0.27,<1.0
+django-cors-headers>=4.3,<5.0
+psycopg2-binary>=2.9,<3.0
+django-redis>=5.4,<6.0
+redis>=6.1,<7.0
+celery>=5.3,<6.0
+gunicorn>=21,<23
+whitenoise>=6.6,<7.0
+python-dotenv>=1.0,<2.0
+sentry-sdk>=1.40,<3.0
+requests>=2.31,<3.0

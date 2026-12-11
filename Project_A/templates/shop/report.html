@@ -1,0 +1,24 @@
+{% extends "shop/base.html" %}
+{% load i18n %}
+
+{% block content %}
+{% include "shop/reports_nav.html" %}
+<h1 class="mb-3">{% trans "Low-stock report" %}</h1>
+<table class="table bg-white shadow-sm">
+  <thead>
+    <tr><th>{% trans "Book" %}</th><th>{% trans "Author" %}</th><th>{% trans "Price" %}</th><th>{% trans "Stock" %}</th></tr>
+  </thead>
+  <tbody>
+    {% for publication in publications %}
+      <tr>
+        <td>{{ publication.name }}</td>
+        <td>{{ publication.writer }}</td>
+        <td>${{ publication.cost }}</td>
+        <td>{{ publication.stock_hint }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4" class="text-muted">{% trans "No books with low stock." %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

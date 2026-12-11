@@ -1,0 +1,127 @@
+# Django Microservices Project
+
+This repository contains two independent Django services. `Project_A` owns the
+customer-facing bookstore, while `Project_B` owns stock and reservations.
+`Homework_10_1_Django` is an example project and is not modified.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser --> NginxA[Project A Nginx]
+    NginxA --> GunicornA[Project A Gunicorn]
+    GunicornA --> DjangoA[Bookstore Django]
+    DjangoA --> PostgresA[(PostgreSQL A)]
+    DjangoA --> RedisA[(Redis A)]
+    DjangoA -->|reserve / confirm / release| NginxB[Project B Nginx]
+    NginxB --> GunicornB[Project B Gunicorn]
+    GunicornB --> DjangoB[Warehouse Django]
+    DjangoB --> PostgresB[(PostgreSQL B)]
+    DjangoB --> RedisB[(Redis B)]
+    CeleryA[Celery A] --> RedisA
+    CeleryB[Celery Worker B] --> RedisB
+    BeatB[Celery Beat B] --> RedisB
+```
+
+| Service | Local URL | Swagger |
+|---|---|---|
+| Project A | http://localhost:8001 | http://localhost:8001/api/docs/ |
+| Project B | http://localhost:8002 | http://localhost:8002/api/docs/ |
+
+## Main pages
+
+| Page | URL |
+|---|---|
+| Catalog | http://localhost:8001/ |
+| Basket | http://localhost:8001/basket/ |
+| Login / Register | http://localhost:8001/accounts/login/, http://localhost:8001/accounts/register/ |
+| Reports (staff) | http://localhost:8001/genres/report/ |
+| Project A admin | http://localhost:8001/admin/ |
+| Project B admin | http://localhost:8002/admin/ |
+| Project A schema | http://localhost:8001/api/schema/ |
+| Project B schema | http://localhost:8002/api/schema/ |
+
+## Docker
+
+```powershell
+Copy-Item Project_A\.env.example Project_A\.env
+Copy-Item Project_B\.env.example Project_B\.env
+docker compose up --build
+docker compose exec bookstore-web python manage.py seed_roles
+docker compose exec bookstore-web python manage.py seed_demo
+docker compose exec warehouse-web python manage.py seed_roles
+docker compose exec warehouse-web python manage.py seed_demo
+docker compose exec bookstore-web python manage.py createsuperuser
+docker compose exec warehouse-web python manage.py createsuperuser
+```
+
+Stop with `docker compose down`; remove database volumes with
+`docker compose down -v`.
+
+## Environment setup
+
+Copy the templates before the first run:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item Project_A\.env.example Project_A\.env
+Copy-Item Project_B\.env.example Project_B\.env
+```
+
+Replace every `replace-me`, `replace-with-*`, Stripe test key, SMTP credential,
+Sentry DSN, and service token before production use. Keep real `.env` files out
+of Git; they are excluded by `.gitignore`.
+
+## Production deployment
+
+`docker-compose.prod.yml` switches both services to the production settings
+(`bookstore.production`, `warehouse.production`: `DEBUG=False`).
+
+1. In `Project_A/.env` and `Project_B/.env` set a long random `SECRET_KEY`,
+   `DEBUG=false`, your domain in `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS`
+   and `SENTRY_DSN`.
+2. Start the stack:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+docker compose exec bookstore-web python manage.py seed_roles
+docker compose exec warehouse-web python manage.py seed_roles
+```
+
+If the site is served over HTTPS, also set `SECURE_SSL_REDIRECT=true`.
+
+## Local tests
+
+```powershell
+cd Project_A
+Set-Item Env:USE_SQLITE "true"
+py -3.12 -m pip install -r requirements-dev.txt
+py -3.12 -m pytest
+
+cd ..\Project_B
+Set-Item Env:USE_SQLITE "true"
+py -3.12 -m pip install -r requirements-dev.txt
+py -3.12 -m pytest
+```
+
+Coverage is enforced at 70%.
+
+Current local suite sizes:
+
+| Service | Tests | Coverage |
+|---|---:|---:|
+| Project A | 30 | 88.64% |
+| Project B | 15 | 90.47% |
+
+## API authentication
+
+Obtain a JWT with `POST /api/auth/token/` and send
+`Authorization: Bearer <access-token>`. Server-to-server warehouse calls use
+`X-Service-Token: <WAREHOUSE_SERVICE_TOKEN>`, `X-Request-ID`, and
+`Idempotency-Key`.
+
+## CI/CD and monitoring
+
+GitHub Actions tests both services on pushes and pull requests. Set
+`SENTRY_DSN` to enable Sentry. Deployment credentials remain environment-specific
+and must be supplied by the owner of the target host.

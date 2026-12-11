@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+!Project_A/.env.example
+!Project_B/.env.example
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# IDE, test and build artifacts
+.idea/
+.vscode/
+.coverage
+htmlcov/
+*.sqlite3
+staticfiles/
+celerybeat-schedule*
+*.log
+
+# Previous homework is not part of the final project
+Homework_10_1_Django/

@@ -1,0 +1,10 @@
+{% extends "shop/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="alert alert-warning">
+  <h1>{% trans "The order is cancelled." %}</h1>
+  <p class="mb-0">{% trans "Order" %}: {{ purchase.reference }}</p>
+</div>
+<a class="btn btn-outline-secondary" href="{% url 'shop:index' %}">{% trans "Back to catalog" %}</a>
+{% endblock %}

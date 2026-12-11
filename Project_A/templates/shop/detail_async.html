@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1>{{ publication.name }}</h1>
+    <p class="text-muted">{{ publication.writer }}</p>
+    <p>{{ publication.synopsis }}</p>
+    <p class="fs-4"><strong>${{ publication.cost }}</strong></p>
+  </div>
+</div>
+{% endblock %}

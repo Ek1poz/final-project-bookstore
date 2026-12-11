@@ -1,0 +1,255 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bookstore 1.0\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Add book"
+msgstr "Додати книгу"
+
+msgid "Add to basket"
+msgstr "Додати в кошик"
+
+msgid "Are you sure you want to delete \"%(name)s\"?"
+msgstr "Ви впевнені, що хочете видалити «%(name)s»?"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Back to basket"
+msgstr "Назад до кошика"
+
+msgid "Back to catalog"
+msgstr "Назад до каталогу"
+
+msgid "Basket"
+msgstr "Кошик"
+
+msgid "Basket total"
+msgstr "Сума кошика"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "Books"
+msgstr "Книги"
+
+msgid "Books by genre"
+msgstr "Книги за жанрами"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Cancel order"
+msgstr "Скасувати замовлення"
+
+msgid "Cancelled"
+msgstr "Скасовано"
+
+msgid "Catalog"
+msgstr "Каталог"
+
+msgid "Checkout"
+msgstr "Оформити замовлення"
+
+msgid "Clear basket"
+msgstr "Очистити кошик"
+
+msgid "Continue shopping"
+msgstr "Продовжити покупки"
+
+msgid "Create account"
+msgstr "Створити акаунт"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Delete book"
+msgstr "Видалення книги"
+
+msgid "Details"
+msgstr "Детальніше"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "Edit book"
+msgstr "Редагування книги"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Genre"
+msgstr "Жанр"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Login"
+msgstr "Увійти"
+
+msgid "Logout"
+msgstr "Вийти"
+
+msgid "Low stock or expensive books"
+msgstr "Мало на складі або дорогі книги"
+
+msgid "Low-stock report"
+msgstr "Звіт: мало на складі"
+
+msgid "Next"
+msgstr "Далі"
+
+msgid "No account yet?"
+msgstr "Ще немає акаунта?"
+
+msgid "No books found."
+msgstr "Книг не знайдено."
+
+msgid "No books with low stock."
+msgstr "Немає книг, яких мало на складі."
+
+msgid "No genres yet."
+msgstr "Жанрів поки немає."
+
+msgid "No matching books."
+msgstr "Немає відповідних книг."
+
+msgid "Order"
+msgstr "Замовлення"
+
+msgid "Paid"
+msgstr "Оплачено"
+
+msgid "Pay"
+msgstr "Оплатити"
+
+msgid "Payment"
+msgstr "Оплата"
+
+msgid "Pending"
+msgstr "Очікує"
+
+msgid "Place order"
+msgstr "Підтвердити замовлення"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Price"
+msgstr "Ціна"
+
+msgid "Quantity"
+msgstr "Кількість"
+
+msgid "Recipient"
+msgstr "Отримувач"
+
+msgid "Register"
+msgstr "Зареєструватися"
+
+msgid "Remove"
+msgstr "Прибрати"
+
+msgid "Reports"
+msgstr "Звіти"
+
+msgid "Reserved"
+msgstr "Зарезервовано"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Search"
+msgstr "Шукати"
+
+msgid "Search by title"
+msgstr "Пошук за назвою"
+
+msgid "Stock"
+msgstr "На складі"
+
+msgid "Stock value"
+msgstr "Вартість запасу"
+
+msgid "Thank you! The order is paid."
+msgstr "Дякуємо! Замовлення оплачено."
+
+msgid "The basket is empty."
+msgstr "Кошик порожній."
+
+msgid "The order is cancelled."
+msgstr "Замовлення скасовано."
+
+msgid "Total"
+msgstr "Разом"
+
+msgid "Your basket"
+msgstr "Ваш кошик"
+
+msgid "author"
+msgstr "автор"
+
+msgid "book"
+msgstr "книга"
+
+msgid "books"
+msgstr "книги"
+
+msgid "created"
+msgstr "створено"
+
+msgid "customer"
+msgstr "покупець"
+
+msgid "description"
+msgstr "опис"
+
+msgid "email"
+msgstr "email"
+
+msgid "genre"
+msgstr "жанр"
+
+msgid "genres"
+msgstr "жанри"
+
+msgid "payment reference"
+msgstr "номер платежу"
+
+msgid "phone"
+msgstr "телефон"
+
+msgid "preferred language"
+msgstr "мова інтерфейсу"
+
+msgid "price"
+msgstr "ціна"
+
+msgid "purchase"
+msgstr "замовлення"
+
+msgid "purchases"
+msgstr "замовлення"
+
+msgid "quantity"
+msgstr "кількість"
+
+msgid "recipient"
+msgstr "отримувач"
+
+msgid "reference"
+msgstr "номер"
+
+msgid "state"
+msgstr "статус"
+
+msgid "stock"
+msgstr "на складі"
+
+msgid "title"
+msgstr "назва"

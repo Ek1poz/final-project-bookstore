@@ -1,0 +1,6 @@
+{% load i18n %}
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link" href="{% url 'shop:genre_report' %}">{% trans "Books by genre" %}</a></li>
+  <li class="nav-item"><a class="nav-link" href="{% url 'shop:publication_report_async' %}">{% trans "Low stock or expensive books" %}</a></li>
+  <li class="nav-item"><a class="nav-link" href="{% url 'shop:publication_report' %}">{% trans "Low-stock report" %}</a></li>
+</ul>

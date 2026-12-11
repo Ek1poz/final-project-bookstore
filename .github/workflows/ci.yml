@@ -1,0 +1,55 @@
+name: Django services CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Test Project A
+        working-directory: Project_A
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m flake8
+          python -m isort --check-only .
+          USE_SQLITE=true python -m pytest
+          USE_SQLITE=true python manage.py makemigrations --check --dry-run
+          USE_SQLITE=true python manage.py check
+      - name: Test Project B
+        working-directory: Project_B
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m flake8
+          python -m isort --check-only .
+          USE_SQLITE=true python -m pytest
+          USE_SQLITE=true python manage.py makemigrations --check --dry-run
+          USE_SQLITE=true python manage.py check
+      - name: Check Docker Compose file
+        run: |
+          cp Project_A/.env.example Project_A/.env
+          cp Project_B/.env.example Project_B/.env
+          docker compose config --quiet
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish Project A
+        run: docker build -t ghcr.io/${{ github.repository_owner }}/project-a:${{ github.sha }} ./Project_A
+      - name: Push Project A
+        run: docker push ghcr.io/${{ github.repository_owner }}/project-a:${{ github.sha }}
+      - name: Build and publish Project B
+        run: docker build -t ghcr.io/${{ github.repository_owner }}/project-b:${{ github.sha }} ./Project_B
+      - name: Push Project B
+        run: docker push ghcr.io/${{ github.repository_owner }}/project-b:${{ github.sha }}

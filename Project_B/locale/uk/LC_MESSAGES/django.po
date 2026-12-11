@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Warehouse"
+msgstr "Склад"
+
+msgid "Stock"
+msgstr "Запаси"
+
+msgid "Reservation"
+msgstr "Резервування"

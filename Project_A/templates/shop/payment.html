@@ -1,0 +1,22 @@
+{% extends "shop/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="mb-3">{% trans "Payment" %}</h1>
+        <p>{% trans "Order" %}: <strong>{{ purchase.reference }}</strong></p>
+        <p class="fs-5">{% trans "Total" %}: <strong>${{ purchase.total }}</strong></p>
+
+        <form method="post" class="d-inline">
+          {% csrf_token %}
+          <button class="btn btn-success">{% trans "Pay" %}</button>
+        </form>
+        <a class="btn btn-outline-danger" href="{% url 'shop:payment_cancelled' purchase.pk %}">{% trans "Cancel order" %}</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

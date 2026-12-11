@@ -1,0 +1,21 @@
+# Production mode: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Before that put a real SECRET_KEY and DEBUG=false into Project_A/.env and Project_B/.env.
+services:
+  bookstore-web:
+    environment:
+      DJANGO_SETTINGS_MODULE: bookstore.production
+  bookstore-celery:
+    environment:
+      DJANGO_SETTINGS_MODULE: bookstore.production
+  bookstore-beat:
+    environment:
+      DJANGO_SETTINGS_MODULE: bookstore.production
+  warehouse-web:
+    environment:
+      DJANGO_SETTINGS_MODULE: warehouse.production
+  warehouse-celery:
+    environment:
+      DJANGO_SETTINGS_MODULE: warehouse.production
+  warehouse-beat:
+    environment:
+      DJANGO_SETTINGS_MODULE: warehouse.production

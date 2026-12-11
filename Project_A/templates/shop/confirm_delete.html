@@ -1,0 +1,12 @@
+{% extends "shop/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<h1 class="mb-3">{% trans "Delete book" %}</h1>
+<p>{% blocktrans with name=object.name %}Are you sure you want to delete "{{ name }}"?{% endblocktrans %}</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">{% trans "Delete" %}</button>
+  <a class="btn btn-outline-secondary" href="{% url 'shop:detail' object.pk %}">{% trans "Cancel" %}</a>
+</form>
+{% endblock %}
