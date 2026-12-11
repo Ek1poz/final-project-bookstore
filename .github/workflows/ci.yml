@@ -45,11 +45,12 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and publish Project A
-        run: docker build -t ghcr.io/${{ github.repository_owner }}/project-a:${{ github.sha }} ./Project_A
-      - name: Push Project A
-        run: docker push ghcr.io/${{ github.repository_owner }}/project-a:${{ github.sha }}
-      - name: Build and publish Project B
-        run: docker build -t ghcr.io/${{ github.repository_owner }}/project-b:${{ github.sha }} ./Project_B
-      - name: Push Project B
-        run: docker push ghcr.io/${{ github.repository_owner }}/project-b:${{ github.sha }}
+      # Docker image names must be lowercase, so the GitHub login is lowercased.
+      - name: Build and push images
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          for PROJECT in a b; do
+            IMAGE=ghcr.io/$OWNER/project-$PROJECT:${{ github.sha }}
+            docker build -t $IMAGE ./Project_${PROJECT^^}
+            docker push $IMAGE
+          done
