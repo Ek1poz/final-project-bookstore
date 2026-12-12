@@ -41,6 +41,46 @@ flowchart LR
 | Project A schema | http://localhost:8001/api/schema/ |
 | Project B schema | http://localhost:8002/api/schema/ |
 
+## Screenshots
+
+### Catalog (English and Ukrainian)
+
+![Catalog](screenshots/catalog.png)
+![Catalog in Ukrainian](screenshots/catalog-uk.png)
+
+### Book page
+
+![Book page](screenshots/book-detail.png)
+
+### Basket, checkout and payment
+
+The order reserves the books in Project B, then the payment confirms
+the reservation.
+
+![Basket](screenshots/basket.png)
+![Checkout](screenshots/checkout.png)
+![Payment](screenshots/payment.png)
+![Paid order](screenshots/order-paid.png)
+
+### Reports (staff only)
+
+![Low-stock report](screenshots/report.png)
+
+### Django admin
+
+![Admin](screenshots/admin.png)
+
+### Swagger documentation
+
+![Bookstore API](screenshots/swagger-bookstore.png)
+![Warehouse API](screenshots/swagger-warehouse.png)
+
+### Docker Compose
+
+All 12 services running with `docker compose up`.
+
+![Docker Compose](screenshots/docker-compose.png)
+
 ## Docker
 
 ```powershell
