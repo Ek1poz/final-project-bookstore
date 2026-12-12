@@ -55,11 +55,14 @@ flowchart LR
 ### Basket, checkout and payment
 
 The order reserves the books in Project B, then the payment confirms
-the reservation.
+the reservation. With `STRIPE_SECRET_KEY` set the **Pay** button opens
+Stripe Checkout (test card `4242 4242 4242 4242`, any future date and CVC);
+without it the button pays the order in demo mode.
 
 ![Basket](screenshots/basket.png)
 ![Checkout](screenshots/checkout.png)
 ![Payment](screenshots/payment.png)
+![Stripe Checkout](screenshots/stripe-checkout.png)
 ![Paid order](screenshots/order-paid.png)
 
 ### Reports (staff only)
@@ -181,6 +184,8 @@ not needed there.
    DJANGO_SUPERUSER_USERNAME=admin
    DJANGO_SUPERUSER_EMAIL=admin@example.com
    DJANGO_SUPERUSER_PASSWORD=<admin password>
+   STRIPE_SECRET_KEY=<optional, sk_test_...>
+   STRIPE_PUBLISHABLE_KEY=<optional, pk_test_...>
    SENTRY_DSN=<optional>
    ```
 
