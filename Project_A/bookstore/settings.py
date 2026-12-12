@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+import dj_database_url
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,6 +26,18 @@ CSRF_TRUSTED_ORIGINS = env_list(
 CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS", "http://localhost:3000"
 )
+
+# Railway sets these variables automatically. The health check comes from
+# healthcheck.railway.app, Project A reaches Project B by its private domain.
+if os.getenv("RAILWAY_ENVIRONMENT"):
+    ALLOWED_HOSTS.append("healthcheck.railway.app")
+    if os.getenv("RAILWAY_PRIVATE_DOMAIN"):
+        ALLOWED_HOSTS.append(os.environ["RAILWAY_PRIVATE_DOMAIN"])
+    if os.getenv("RAILWAY_PUBLIC_DOMAIN"):
+        ALLOWED_HOSTS.append(os.environ["RAILWAY_PUBLIC_DOMAIN"])
+        CSRF_TRUSTED_ORIGINS.append(
+            f"https://{os.environ['RAILWAY_PUBLIC_DOMAIN']}"
+        )
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -82,6 +95,9 @@ DATABASES = {
         "PORT": os.getenv("DB_PORT", "5432"),
     }
 }
+# On Railway the database comes as one DATABASE_URL variable.
+if os.getenv("DATABASE_URL"):
+    DATABASES = {"default": dj_database_url.parse(os.environ["DATABASE_URL"])}
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",

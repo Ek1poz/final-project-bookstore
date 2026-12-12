@@ -130,6 +130,56 @@ docker compose exec warehouse-web python manage.py seed_roles
 
 If the site is served over HTTPS, also set `SECURE_SSL_REDIRECT=true`.
 
+### Deploy to Railway
+
+Both projects contain `railway.json` and `railway-start.sh`: Railway builds
+the Dockerfile, the start script runs migrations, seeds roles, starts a Celery
+worker (with beat) in the background and Gunicorn on Railway's `PORT`.
+Railway provides HTTPS and the public domain, so NGINX is not needed there.
+
+1. Create a Railway project and add **two PostgreSQL** databases (rename them
+   to `PostgresA` and `PostgresB`) and **one Redis**.
+2. Add a service from the GitHub repository, set **Root Directory** to
+   `Project_B` and rename the service to `warehouse`. Variables:
+
+   ```text
+   DJANGO_SETTINGS_MODULE=warehouse.production
+   SECRET_KEY=<long random string>
+   PORT=8080
+   DATABASE_URL=${{PostgresB.DATABASE_URL}}
+   REDIS_URL=${{Redis.REDIS_URL}}/1
+   CELERY_BROKER_URL=${{Redis.REDIS_URL}}/2
+   CELERY_RESULT_BACKEND=${{Redis.REDIS_URL}}/3
+   WAREHOUSE_SERVICE_TOKEN=<random token>
+   SEED_DEMO_DATA=true
+   ```
+
+3. Add one more service from the same repository with **Root Directory**
+   `Project_A`, rename it to `bookstore`, and in **Settings → Networking**
+   click **Generate Domain**. Variables:
+
+   ```text
+   DJANGO_SETTINGS_MODULE=bookstore.production
+   SECRET_KEY=<another long random string>
+   SECURE_SSL_REDIRECT=true
+   DATABASE_URL=${{PostgresA.DATABASE_URL}}
+   REDIS_URL=${{Redis.REDIS_URL}}/4
+   CELERY_BROKER_URL=${{Redis.REDIS_URL}}/5
+   CELERY_RESULT_BACKEND=${{Redis.REDIS_URL}}/6
+   WAREHOUSE_API_URL=http://${{warehouse.RAILWAY_PRIVATE_DOMAIN}}:8080/api
+   WAREHOUSE_SERVICE_TOKEN=<the same token as in warehouse>
+   SEED_DEMO_DATA=true
+   DJANGO_SUPERUSER_USERNAME=admin
+   DJANGO_SUPERUSER_EMAIL=admin@example.com
+   DJANGO_SUPERUSER_PASSWORD=<admin password>
+   SENTRY_DSN=<optional>
+   ```
+
+4. Deploy. The bookstore is available at the generated
+   `https://<name>.up.railway.app` domain, Swagger at `/api/docs/`.
+   The warehouse has no public domain: only the bookstore calls it through
+   Railway's private network.
+
 ## Local tests
 
 ```powershell
