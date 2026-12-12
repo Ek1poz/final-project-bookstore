@@ -132,15 +132,23 @@ If the site is served over HTTPS, also set `SECURE_SSL_REDIRECT=true`.
 
 ### Deploy to Railway
 
-Both projects contain `railway.json` and `railway-start.sh`: Railway builds
-the Dockerfile, the start script runs migrations, seeds roles, starts a Celery
-worker (with beat) in the background and Gunicorn on Railway's `PORT`.
-Railway provides HTTPS and the public domain, so NGINX is not needed there.
+Live demo: https://gleaming-spirit-production-43f11954.up.railway.app/
+(Swagger: `/api/docs/`).
 
-1. Create a Railway project and add **two PostgreSQL** databases (rename them
-   to `PostgresA` and `PostgresB`) and **one Redis**.
+![Bookstore on Railway](screenshots/railway-catalog.png)
+![Railway services](screenshots/railway-services.png)
+
+The default command of both Docker images is `railway-start.sh` (Docker
+Compose uses its own commands). The script runs migrations, seeds roles,
+starts a Celery worker (with beat) in the background and Gunicorn on
+Railway's `PORT`. Railway provides HTTPS and the public domain, so NGINX is
+not needed there.
+
+1. Create a Railway project and add **two PostgreSQL** databases and
+   **one Redis**. Below the databases are called `PostgresA` and `PostgresB`;
+   use the names Railway shows on the service cards.
 2. Add a service from the GitHub repository, set **Root Directory** to
-   `Project_B` and rename the service to `warehouse`. Variables:
+   `Project_B` (the examples below call this service `warehouse`). Variables:
 
    ```text
    DJANGO_SETTINGS_MODULE=warehouse.production
@@ -155,13 +163,14 @@ Railway provides HTTPS and the public domain, so NGINX is not needed there.
    ```
 
 3. Add one more service from the same repository with **Root Directory**
-   `Project_A`, rename it to `bookstore`, and in **Settings → Networking**
-   click **Generate Domain**. Variables:
+   `Project_A` and in **Settings → Networking**
+   click **Generate Domain** with port `8080`. Variables:
 
    ```text
    DJANGO_SETTINGS_MODULE=bookstore.production
    SECRET_KEY=<another long random string>
    SECURE_SSL_REDIRECT=true
+   PORT=8080
    DATABASE_URL=${{PostgresA.DATABASE_URL}}
    REDIS_URL=${{Redis.REDIS_URL}}/4
    CELERY_BROKER_URL=${{Redis.REDIS_URL}}/5
