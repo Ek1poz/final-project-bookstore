@@ -6,12 +6,16 @@
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-md-6">
-    <h1 class="mb-3">{% trans "Create account" %}</h1>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button class="btn btn-primary">{% trans "Register" %}</button>
-    </form>
+    <div class="card">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3"><i class="bi bi-person-plus me-2"></i>{% trans "Create account" %}</h1>
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button class="btn btn-primary w-100">{% trans "Register" %}</button>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

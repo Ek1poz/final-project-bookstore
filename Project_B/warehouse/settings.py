@@ -29,8 +29,7 @@ CSRF_TRUSTED_ORIGINS = env_list(
     "CSRF_TRUSTED_ORIGINS", "http://localhost:8002"
 )
 
-# Railway sets these variables automatically. The health check comes from
-# healthcheck.railway.app, Project A reaches Project B by its private domain.
+# Domains that Railway gives to the service.
 if os.getenv("RAILWAY_ENVIRONMENT"):
     ALLOWED_HOSTS.append("healthcheck.railway.app")
     if os.getenv("RAILWAY_PRIVATE_DOMAIN"):
@@ -155,7 +154,7 @@ REST_FRAMEWORK = {
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Warehouse API", "VERSION": "1.0.0"}
 
-# Logging to the console (visible in `docker compose logs`)
+# Logging to the console
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

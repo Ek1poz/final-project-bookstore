@@ -253,3 +253,9 @@ msgstr "на складі"
 
 msgid "title"
 msgstr "назва"
+
+msgid "Find a book and order it in a few clicks."
+msgstr "Знайдіть книгу й замовте її в кілька кліків."
+
+msgid "Final project: bookstore and warehouse services"
+msgstr "Фінальний проєкт: книжковий магазин і склад"

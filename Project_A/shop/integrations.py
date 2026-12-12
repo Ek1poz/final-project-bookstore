@@ -62,7 +62,6 @@ class WarehouseClient:
             raise WarehouseUnavailable("Warehouse service returned an error")
 
         if response.status_code >= 400:
-            # For example 409 "Insufficient stock for BOOK-1".
             try:
                 detail = response.json().get("detail")
             except (ValueError, AttributeError):

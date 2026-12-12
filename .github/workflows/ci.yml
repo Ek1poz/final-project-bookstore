@@ -46,8 +46,7 @@ jobs:
           username: ${{ github.repository_owner }}
           # GHCR_TOKEN: personal token with write:packages (repository secret)
           password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
-      # Images are named after this repository (Docker needs lowercase names)
-      # and labeled with it, so GitHub links the packages to this repo.
+      # Docker image names must be lowercase.
       - name: Build and push images
         run: |
           REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')

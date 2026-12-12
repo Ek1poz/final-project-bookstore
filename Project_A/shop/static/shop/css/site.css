@@ -1,0 +1,155 @@
+/* Colour palette of the site */
+:root {
+    --bg: #edf3ee;
+    --dark: #1e3a34;
+    --hero: #2f6b5a;
+    --primary: #2f6b5a;
+    --primary-dark: #24594a;
+    --accent: #e0b04a;
+    --accent-text: #1e3a34;
+    --border: #cfdcd3;
+}
+
+/* Layout: the footer stays at the bottom of short pages */
+body {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--primary);
+}
+
+/* Navbar and the catalog banner */
+.navbar {
+    background: var(--dark);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, .8);
+}
+
+.navbar .nav-link:hover {
+    color: #fff;
+}
+
+/* Links between the report pages */
+.nav-pills {
+    --bs-nav-link-color: var(--primary);
+    --bs-nav-link-hover-color: var(--primary-dark);
+}
+
+.hero {
+    background: linear-gradient(120deg, var(--dark), var(--hero));
+}
+
+/* Bootstrap buttons in the site colours */
+.btn-primary,
+.btn-success {
+    --bs-btn-bg: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-bg: var(--primary-dark);
+    --bs-btn-hover-border-color: var(--primary-dark);
+    --bs-btn-active-bg: var(--primary-dark);
+    --bs-btn-active-border-color: var(--primary-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-bg: var(--primary);
+    --bs-btn-hover-border-color: var(--primary);
+}
+
+.btn-link {
+    --bs-btn-color: var(--primary);
+    --bs-btn-hover-color: var(--primary-dark);
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: 0;
+    font-weight: 500;
+}
+
+.btn-accent:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+    filter: brightness(.93);
+}
+
+/* Cards: a visible border on the light background */
+.card {
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(30, 58, 52, .08);
+}
+
+.book-card {
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 .5rem 1rem rgba(30, 58, 52, .15);
+}
+
+/* Book "cover": the colour depends on the book id (--hue) */
+.cover {
+    background: linear-gradient(135deg, hsl(var(--hue), 35%, 50%), var(--dark));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 700;
+    border-radius: .5rem;
+}
+
+/* Bootstrap look for fields rendered by {{ form.as_p }} */
+form p input:not([type="checkbox"]),
+form p select,
+form p textarea {
+    display: block;
+    width: 100%;
+    padding: .375rem .75rem;
+    border: 1px solid #ced4da;
+    border-radius: .375rem;
+    background: #fff;
+}
+
+form p label {
+    font-weight: 500;
+    margin-bottom: .25rem;
+}
+
+.form-control:focus,
+form p input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .2rem rgba(47, 107, 90, .2);
+    outline: 0;
+}
+
+.helptext {
+    display: block;
+    font-size: .85rem;
+    color: #6c757d;
+}
+
+/* Icons in the site colours */
+.text-primary,
+.text-success {
+    color: var(--primary) !important;
+}

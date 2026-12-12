@@ -27,8 +27,7 @@ CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS", "http://localhost:3000"
 )
 
-# Railway sets these variables automatically. The health check comes from
-# healthcheck.railway.app, Project A reaches Project B by its private domain.
+# Domains that Railway gives to the service.
 if os.getenv("RAILWAY_ENVIRONMENT"):
     ALLOWED_HOSTS.append("healthcheck.railway.app")
     if os.getenv("RAILWAY_PRIVATE_DOMAIN"):
@@ -187,7 +186,7 @@ EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "false").lower() == "true"
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "orders@example.com")
 
-# Logging to the console (visible in `docker compose logs`)
+# Logging to the console
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -217,3 +216,7 @@ if os.getenv("USE_SQLITE", "false").lower() == "true":
         "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}
     }
     REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"] = ()
+    # Tests run without collectstatic, so the manifest storage is not used.
+    STORAGES["staticfiles"] = {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+    }

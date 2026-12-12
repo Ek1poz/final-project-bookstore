@@ -4,17 +4,18 @@
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-md-6">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h1 class="mb-3">{% trans "Payment" %}</h1>
-        <p>{% trans "Order" %}: <strong>{{ purchase.reference }}</strong></p>
-        <p class="fs-5">{% trans "Total" %}: <strong>${{ purchase.total }}</strong></p>
+    <div class="card">
+      <div class="card-body p-4 text-center">
+        <i class="bi bi-credit-card display-4 text-primary"></i>
+        <h1 class="h3 mt-2 mb-3">{% trans "Payment" %}</h1>
+        <p class="text-muted mb-1">{% trans "Order" %}: <strong class="text-dark">{{ purchase.reference }}</strong></p>
+        <p class="display-6 fw-semibold mb-4">${{ purchase.total }}</p>
 
         <form method="post" class="d-inline">
           {% csrf_token %}
-          <button class="btn btn-success">{% trans "Pay" %}</button>
+          <button class="btn btn-success btn-lg">{% trans "Pay" %}</button>
         </form>
-        <a class="btn btn-outline-danger" href="{% url 'shop:payment_cancelled' purchase.pk %}">{% trans "Cancel order" %}</a>
+        <a class="btn btn-outline-danger btn-lg" href="{% url 'shop:payment_cancelled' purchase.pk %}">{% trans "Cancel order" %}</a>
       </div>
     </div>
   </div>

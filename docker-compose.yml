@@ -1,5 +1,5 @@
 services:
-  # ---------- Project A: bookstore ----------
+  # Project A: bookstore
   db-a:
     image: postgres:15-alpine
     environment:
@@ -79,9 +79,9 @@ services:
     depends_on:
       bookstore-web:
         condition: service_started
-        restart: true  # nginx re-reads the backend address
+        restart: true
 
-  # ---------- Project B: warehouse ----------
+  # Project B: warehouse
   db-b:
     image: postgres:15-alpine
     environment:
@@ -159,7 +159,7 @@ services:
     depends_on:
       warehouse-web:
         condition: service_started
-        restart: true  # nginx re-reads the backend address
+        restart: true
 
 volumes:
   db_a_data:
