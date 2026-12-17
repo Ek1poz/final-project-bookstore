@@ -64,7 +64,7 @@ async def publication_report_async(request: HttpRequest) -> HttpResponse:
 async def publication_detail_async(
     request: HttpRequest, pk: int
 ) -> HttpResponse:
-    """Render one publication using an asynchronous database lookup."""
+    """Book page that reads the database asynchronously."""
     cache_key = f"publication-detail:{pk}"
     publication = await cache.aget(cache_key)
     if publication is None:

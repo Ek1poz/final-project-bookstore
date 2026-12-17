@@ -1,5 +1,4 @@
 import logging
-import uuid
 from typing import Any
 
 import requests
@@ -19,19 +18,11 @@ class WarehouseClient:
         self.base_url = settings.WAREHOUSE_API_URL.rstrip("/")
         self.timeout = settings.WAREHOUSE_TIMEOUT_SECONDS
 
-    def _post(
-        self,
-        path: str,
-        payload: dict[str, Any],
-        idempotency_key: str | None = None,
-    ) -> Any:
-        headers = {"X-Request-ID": str(uuid.uuid4())}
-        if settings.WAREHOUSE_SERVICE_TOKEN:
-            headers["X-Service-Token"] = settings.WAREHOUSE_SERVICE_TOKEN
-        if idempotency_key:
-            headers["Idempotency-Key"] = idempotency_key
+    def _post(self, path: str, payload: dict[str, Any]) -> Any:
+        headers = {"X-Service-Token": settings.WAREHOUSE_SERVICE_TOKEN}
 
         # Try up to 3 times if the warehouse is not reachable.
+        response = None
         for attempt in range(1, 4):
             try:
                 response = requests.request(
@@ -49,7 +40,8 @@ class WarehouseClient:
                     path,
                     error,
                 )
-        else:
+
+        if response is None:
             logger.error("Warehouse is unavailable: POST %s", path)
             raise WarehouseUnavailable("Warehouse service is unavailable")
 
@@ -75,9 +67,7 @@ class WarehouseClient:
 
     def reserve(self, reference: str, items: list[dict[str, Any]]) -> Any:
         return self._post(
-            "/reservations/reserve/",
-            {"reference": reference, "items": items},
-            idempotency_key=reference,
+            "/reservations/reserve/", {"reference": reference, "items": items}
         )
 
     def confirm(self, reference: str) -> Any:

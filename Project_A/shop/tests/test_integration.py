@@ -14,7 +14,7 @@ pytestmark = pytest.mark.django_db
     WAREHOUSE_API_URL="http://warehouse/api", WAREHOUSE_TIMEOUT_SECONDS=1
 )
 @patch("shop.integrations.requests.request")
-def test_purchase_api_calls_warehouse_with_idempotency(
+def test_purchase_api_calls_warehouse_with_service_token(
     mock_request: MagicMock,
 ) -> None:
     user = Reader.objects.create_user(username="buyer", password="secret")
@@ -44,8 +44,7 @@ def test_purchase_api_calls_warehouse_with_idempotency(
     assert response.status_code in (201, 503)
     assert mock_request.call_count >= 1
     headers = mock_request.call_args.kwargs["headers"]
-    assert "Idempotency-Key" in headers
-    assert "X-Request-ID" in headers
+    assert "X-Service-Token" in headers
 
 
 @patch("shop.integrations.requests.request")

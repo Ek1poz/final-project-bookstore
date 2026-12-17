@@ -6,7 +6,7 @@ from .models import Reservation, StockRecord, Warehouse
 
 
 def inventory_snapshot() -> dict[str, Any]:
-    """Return aggregated warehouse, reservation and low-stock data."""
+    """Totals for the warehouse analytics page."""
     warehouses = Warehouse.objects.annotate(
         total_quantity=Sum("stock__quantity"),
         total_reserved=Sum("stock__reserved"),

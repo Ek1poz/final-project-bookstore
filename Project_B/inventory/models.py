@@ -39,7 +39,7 @@ class StockRecord(models.Model):
 
 
 class Reservation(models.Model):
-    """Represent a temporary or confirmed stock reservation."""
+    """Books reserved for an order in the bookstore."""
 
     class Status(models.TextChoices):
         ACTIVE = "active", "Active"

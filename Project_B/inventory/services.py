@@ -12,18 +12,18 @@ logger = logging.getLogger(__name__)
 
 
 class InsufficientStockError(Exception):
-    """Represent unavailable or unknown requested stock."""
+    """Not enough books in stock or the book is unknown."""
 
 
 class ReservationService:
-    """Reserve, confirm, or release stock atomically."""
+    """Reserve, confirm and release books in the warehouse."""
 
     @staticmethod
     @transaction.atomic
     def reserve(
         reference: str, items: list[dict[str, Any]]
     ) -> list[Reservation]:
-        """Create an idempotent reservation for the supplied items."""
+        """Reserve books for an order (already reserved books are skipped)."""
         reservations = []
         for item in items:
             sku = item["sku"]

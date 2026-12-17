@@ -64,7 +64,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "bookstore.middleware.RequestTracingMiddleware",
+    "bookstore.middleware.RequestLogMiddleware",
 ]
 
 ROOT_URLCONF = "bookstore.urls"

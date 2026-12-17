@@ -42,7 +42,7 @@ class StockViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class ReservationViewSet(viewsets.GenericViewSet):
-    """Create and transition stock reservations."""
+    """Reserve, confirm and release books for orders."""
 
     queryset = Reservation.objects.all()
     serializer_class = ReservationSerializer

@@ -14,12 +14,10 @@ It manages warehouses, stock records, and idempotent 30-minute reservations.
 - Swagger: `/api/docs/`
 - Health: `/health/`
 
-Server-to-server reservation calls use:
+Project A calls the reservation API with the header:
 
 ```text
 X-Service-Token: <WAREHOUSE_SERVICE_TOKEN>
-X-Request-ID: <unique request id>
-Idempotency-Key: <purchase reference>
 ```
 
 Admin: `http://localhost:8002/admin/`

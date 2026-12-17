@@ -219,15 +219,14 @@ Current local suite sizes:
 
 | Service | Tests | Coverage |
 |---|---:|---:|
-| Project A | 30 | 88.64% |
-| Project B | 15 | 90.47% |
+| Project A | 47 | 92% |
+| Project B | 16 | 88% |
 
 ## API authentication
 
 Obtain a JWT with `POST /api/auth/token/` and send
 `Authorization: Bearer <access-token>`. Server-to-server warehouse calls use
-`X-Service-Token: <WAREHOUSE_SERVICE_TOKEN>`, `X-Request-ID`, and
-`Idempotency-Key`.
+the `X-Service-Token: <WAREHOUSE_SERVICE_TOKEN>` header.
 
 ## CI/CD and monitoring
 

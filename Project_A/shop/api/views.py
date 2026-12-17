@@ -28,7 +28,7 @@ from .serializers import (
 
 
 class PublicCatalogMixin:
-    """Use public read permissions and admin-only write permissions."""
+    """Everyone can read, only admins can change."""
 
     def get_permissions(self) -> list[BasePermission]:
         if self.request.method in ("GET", "HEAD", "OPTIONS"):
@@ -93,7 +93,7 @@ class PurchaseViewSet(viewsets.ModelViewSet):
 
 
 class BasketViewSet(viewsets.ViewSet):
-    """Manage the session basket through REST actions."""
+    """Basket API. The basket is stored in the session."""
 
     permission_classes = (AllowAny,)
     serializer_class = BasketSerializer
