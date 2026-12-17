@@ -36,6 +36,7 @@ timeouts, idempotency keys, structured logging, and explicit error responses.
 - REST API with JWT, basket actions, purchases and Stripe Checkout.
 - Celery email, report and expired-session tasks.
 - English/Ukrainian language switching.
+- React/Vite/TypeScript SPA with Tailwind, Zustand, JWT and axios interceptors.
 
 ## Run
 

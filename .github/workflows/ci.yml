@@ -30,6 +30,11 @@ jobs:
           cp Project_A/.env.example Project_A/.env
           cp Project_B/.env.example Project_B/.env
           docker compose config --quiet
+      - name: Build React SPA
+        working-directory: Project_A/frontend
+        run: |
+          npm ci
+          npm run build
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

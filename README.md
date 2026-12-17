@@ -27,6 +27,7 @@ flowchart LR
 |---|---|---|
 | Project A | http://localhost:8001 | http://localhost:8001/api/docs/ |
 | Project B | http://localhost:8002 | http://localhost:8002/api/docs/ |
+| React SPA | http://localhost:3000 | - |
 
 ## Main pages
 
@@ -78,9 +79,13 @@ without it the button pays the order in demo mode.
 ![Bookstore API](screenshots/swagger-bookstore.png)
 ![Warehouse API](screenshots/swagger-warehouse.png)
 
+### React SPA
+
+![React SPA](screenshots/react-spa.png)
+
 ### Docker Compose
 
-All 12 services running with `docker compose up`.
+All 13 services running with `docker compose up`.
 
 ![Docker Compose](screenshots/docker-compose.png)
 

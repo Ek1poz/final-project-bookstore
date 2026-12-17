@@ -7,6 +7,8 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+node_modules/
+dist/
 
 # IDE, test and build artifacts
 .idea/
@@ -14,6 +16,7 @@ __pycache__/
 .coverage
 htmlcov/
 *.sqlite3
+*.tsbuildinfo
 staticfiles/
 celerybeat-schedule*
 *.log

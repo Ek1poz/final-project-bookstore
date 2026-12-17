@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-shelf-border bg-white p-5 shadow-sm;
+  }
+
+  .btn {
+    @apply inline-block rounded-md px-4 py-2 font-medium transition;
+  }
+
+  .btn-primary {
+    @apply btn bg-shelf-primary text-white hover:bg-shelf-primary-dark;
+  }
+
+  .btn-accent {
+    @apply btn bg-shelf-accent text-shelf-dark hover:brightness-95;
+  }
+
+  .btn-outline {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  }
+
+  .btn-danger {
+    @apply btn border border-red-300 bg-white text-red-600 hover:bg-red-50;
+  }
+
+  /* White button on the dark navbar */
+  .btn-nav {
+    @apply btn border border-white/60 py-1.5 text-white hover:bg-white/10;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-shelf-primary focus:ring-2 focus:ring-shelf-primary/20;
+  }
+
+  .label {
+    @apply mb-4 block font-medium;
+  }
+
+  .badge {
+    @apply inline-block rounded border border-slate-200 px-2 py-0.5 text-xs font-semibold;
+  }
+
+  .error {
+    @apply mb-4 rounded-md bg-red-50 p-3 text-red-700;
+  }
+
+  /* Book "cover": the first letter on a coloured background */
+  .cover {
+    @apply flex items-center justify-center rounded-lg font-bold text-white;
+  }
+}

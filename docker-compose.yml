@@ -80,6 +80,13 @@ services:
       bookstore-web:
         condition: service_started
         restart: true
+  bookstore-spa:
+    build: ./Project_A/frontend
+    ports: ["3000:80"]
+    depends_on:
+      bookstore-web:
+        condition: service_started
+        restart: true
 
   # Project B: warehouse
   db-b:
